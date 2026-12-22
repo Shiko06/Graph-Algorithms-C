@@ -55,4 +55,4 @@ Run:
 
 ## License
 
-This project is licensed under the MIT License (to be added).
+This project is licensed under the MIT License.
