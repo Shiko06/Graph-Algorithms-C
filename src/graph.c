@@ -94,3 +94,34 @@ void bfs(graph_l* g, int start_vertex){
     free(visited);
     free_queue(q);
 }
+
+void bfs_distances(graph_l* g, int start_vertex){
+    if(g == NULL || start_vertex < 0 || start_vertex >= g->num_vertices) return;
+    int *distances = malloc(g->num_vertices * sizeof(int));
+    if(distances == NULL) return;
+    for(int i=0; i<g->num_vertices; i++) distances[i]=-1;
+    distances[start_vertex] = 0;
+    queue *q = create_queue();
+    if(q == NULL){
+        free(distances);
+        return;
+    }
+    enqueue(q, start_vertex);
+    while(!is_empty(q)){
+        int current_vertex = dequeue(q);
+        elem* current = g->adj_list[current_vertex];
+        while(current != NULL){
+            if(distances[current->info] == -1){
+                distances[current->info] = distances[current_vertex] + 1;
+                enqueue(q, current->info);
+            }
+            current = current->next;
+        }
+    }
+    printf("Distances from vertex %d:\n", start_vertex);
+    for(int i=0; i<g->num_vertices; i++){
+        printf("Vertex %d: %d\n", i, distances[i]);
+    }
+    free(distances);
+    free_queue(q);
+}
