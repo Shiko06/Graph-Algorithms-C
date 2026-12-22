@@ -27,7 +27,14 @@ void add_edge(graph_l *g, int src, int dest) {
        dest < 0 || dest >= g->num_vertices) {
         return;
     }
-
+    elem *current = g->adj_list[src];
+    while(current != NULL) {
+        if(current->info == dest){
+            // Edge already exists; no duplicates allowed} return;
+            return;
+        }
+        current = current->next;
+    }
     // Create a node for each direction of the edge
     elem *new_node = malloc(sizeof(elem));
     if(new_node == NULL) return;
