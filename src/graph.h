@@ -16,5 +16,6 @@ void add_edge(graph_l *g, int src, int dest);
 void print_graph(graph_l *g);
 void free_graph(graph_l *g);
 void bfs(graph_l *g, int start_vertex);
+void bfs_distances(graph_l *g, int start_vertex);
 
 #endif

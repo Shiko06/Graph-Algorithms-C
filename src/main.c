@@ -11,6 +11,8 @@ int main() {
 
     printf("BFS starting from vertex 0:\n");
     bfs(g, 0);
+    printf("\n\n");
+    bfs_distances(g, 0);
 
     printf("\n");
 
